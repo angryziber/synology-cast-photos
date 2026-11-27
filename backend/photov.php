@@ -8,8 +8,14 @@ $path = ensure_safe("$photos_dir/$file");
 $style = $_GET['style'] ?? null;
 $preload = $_GET['preload'] ?? false;
 
-$w = $_GET['w'] ?? 3180;
-$h = $_GET['h'] ?? 2160;
+# H.264 4:2:0 requires even dimensions, while the receiver sends rounded screen sizes, which can be odd
+function even_size($value, $default) {
+  $value = (int)$value;
+  return $value > 1 ? $value - $value % 2 : $default;
+}
+
+$w = even_size($_GET['w'] ?? null, 3180);
+$h = even_size($_GET['h'] ?? null, 2160);
 
 $outfile = sys_get_temp_dir().'/img2mp4$'.str_replace('/', '$', $file).".$w:$h.mp4";
 
@@ -29,7 +35,7 @@ function video_command($path, $outfile, $w, $h, $style) {
 
   $codec = "-vcodec libx264 -profile:v high -crf 22 -tune stillimage -preset ultrafast -pix_fmt yuv420p";
 
-  return "$ffmpeg -hide_banner -y -noautorotate -i '$path' $codec $scale -r 1 '$outfile'";
+  return "$ffmpeg -hide_banner -y -noautorotate -i '$path' $codec $scale -r 1 -f mp4 '$outfile'";
 }
 
 # Converts photo to video unless it already exists, serializing parallel requests for the same photo.
@@ -91,7 +97,7 @@ else {
   header("Content-disposition: inline; filename=" . basename($outfile));
   header('Content-Length: ' . fstat($video)['size']);
 
-  ob_clean();
+  if (ob_get_level()) ob_clean();
   flush();
   fpassthru($video);
   fclose($video);
