@@ -9,7 +9,7 @@ export function Photos() {
   const map = document.getElementById('map')
   const nextImg = document.querySelector('link[rel=preload]')
   let nextTimer, fadeOutTimer, meta, nextMeta, loading, displayedUrl
-  let mode, supports4k, w = innerWidth * devicePixelRatio, h = innerHeight * devicePixelRatio
+  let mode, supports4k, w = Math.round(innerWidth * devicePixelRatio), h = Math.round(innerHeight * devicePixelRatio)
 
   self.state.mode = config.mode
   self.state.interval = config.interval
