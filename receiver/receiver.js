@@ -27,7 +27,13 @@ export function Receiver(content) {
   }
 
   function initAsStandalone() {
-    content.init4k(innerHeight * devicePixelRatio > 1080)
+    if (innerHeight * devicePixelRatio > 1080)
+      content.init4k(true) // the viewport is already high resolution
+    else if (isTvBrowser())
+      // TV browsers (e.g. LG webOS) report a 1080p viewport even on 4K panels, so ask the decoder instead
+      detect4k(supports4k => content.init4k(supports4k, supports4k && 3840, supports4k && 2160))
+    else
+      content.init4k(false)
     keyboard.init()
   }
 
@@ -78,4 +84,32 @@ export function Receiver(content) {
       this.broadcast(title)
     }
   }
+}
+
+// LG webOS, Tizen and other TV browsers report a 1080p viewport even on 4K panels
+function isTvBrowser() {
+  return /Web0S|webOS|NetCast|Tizen|SmartTV/i.test(navigator.userAgent)
+}
+
+// Checks that the device can decode a 4K video, which is what the 4K photo mode actually needs
+function detect4k(callback) {
+  const video = document.createElement('video')
+  let finished = false
+
+  function finish(supports4k) {
+    if (finished) return
+    finished = true
+    video.removeAttribute('src')
+    video.load()
+    callback(supports4k)
+  }
+
+  video.onloadeddata = () => finish(video.videoWidth >= 3840)
+  video.onerror = () => finish(false)
+  setTimeout(() => finish(false), 5000)
+
+  video.muted = true
+  video.preload = 'auto'
+  video.src = new URL('4k-test.mp4', import.meta.url)
+  video.play().catch(() => {})
 }
