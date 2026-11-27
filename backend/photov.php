@@ -15,7 +15,7 @@ $outfile = sys_get_temp_dir().'/img2mp4$'.str_replace('/', '$', $file).".$w:$h.m
 $exists = file_exists($outfile);
 
 if (!$exists) {
-  $exif_orientation = exec("exiv2 -q -g Exif.Image.Orientation -Pv '$path'");
+  $exif_orientation = exec("$exiv2 -q -g Exif.Image.Orientation -Pv '$path'");
   $transpose = "";
   if ($exif_orientation == 6) $transpose = "transpose=1,";
   else if ($exif_orientation == 8) $transpose = "transpose=2,";
