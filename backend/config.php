@@ -12,6 +12,10 @@ $videos_dir = "/volume1/video";
 # Location of exiv2 tool for getting of photo metadata
 $exiv2 = "exiv2";
 
+# Location of ffmpeg tool for photo-to-video conversion (photov.php) and video metadata (video_meta.php)
+# Since DSM 7.2.2 the built-in ffmpeg has no video acceleration, so the ffmpeg package from SynoCommunity is required
+$ffmpeg = "/usr/local/bin/ffmpeg8";
+
 # If defined, some php scripts will require specifying an access token
 $access_token = trim(file("$photos_list_dir/php-access-token.txt")[0]);
 

@@ -29,6 +29,10 @@ Android TVs and Chromecast Ultra still cannot display any non-video content abov
 In order to display images at full TV resolution, they are converted to 1-frame mp4 videos using `ffmpeg`, see [photov.php](backend/photov.php).
 Set `mode: 'img'` in [receiver/config](receiver/config.js) if you are fine with 1080p resolution or cannot use `ffmpeg`.
 
+Since DSM 7.2.2 the built-in `ffmpeg` no longer supports video acceleration, so for Synology you need to install the
+`ffmpeg` package from [SynoCommunity](https://docs.synocommunity.com/user-guide/installation/) to use photov (video mode).
+The binary location is configurable with `$ffmpeg` in [backend/config.php](backend/config.php), by default `/usr/local/bin/ffmpeg8`.
+
 ## Installing on Synology NAS
 
 - Enable *Web Station* in DSM web interface

@@ -33,7 +33,7 @@ if (!$exists) {
 
   $codec = "-vcodec libx264 -profile:v high -crf 22 -tune stillimage -preset ultrafast -pix_fmt yuv420p";
 
-  $command = "ffmpeg -hide_banner -noautorotate -i '$path' $codec $scale -r 1 '$outfile'";
+  $command = "$ffmpeg -hide_banner -noautorotate -i '$path' $codec $scale -r 1 '$outfile'";
   exec($command);
 }
 
