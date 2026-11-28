@@ -42,9 +42,15 @@ The binary location is configurable with `$ffmpeg` in [backend/config.php](backe
 - Copy/clone this repository to the *'web'* directory on your NAS
 - Review `backend/config.php` and set correct paths of your photos and videos.
 - Create a file `php-access-token.txt` in your photos_list_dir, specify there whatever password you will use for listing of your directories, or use an empty string in `backend/config.php`. Sender will ask for it when used for the first time.
-- Open **http://your-nas-ip/sender/** in your browser, start casting!
-- Or open **http://your-nas-ip/receiver/** to watch photos in the browser (Use Esc key to specify the directory to watch)
-- Optionally, enable DynamicDNS/Quick Connect, and request Let's Encrypt *https* certificate to have your URL as **https://your-nas.synology.me/**
+- Enable DynamicDNS/Quick Connect, and request a Let's Encrypt *https* certificate in DSM - casting requires a secure
+  page, so the sender must be opened via **https://your-nas.synology.me/sender/**
+- Open **https://your-nas.synology.me/sender/** in your browser, start casting!
+- Or open **https://your-nas.synology.me/receiver/** to watch photos in the browser (Use Esc key to specify the directory to watch)
+
+Note: casting does not work when the sender is opened over plain **http://** - Chrome and other Chromium-based browsers
+(including Brave) do not expose the Cast API to insecure origins, and the sender will say that HTTPS is required.
+For testing without a certificate, mark the origin as secure via `chrome://flags/#unsafely-treat-insecure-origin-as-secure`
+or open **http://localhost** on the NAS itself.
 
 Note: backend PHP scripts can take advantage of [rawfs](http://github.com/angryziber/rawfs) running on the NAS making it
 possible to cast raw (e.g. Canon CR2) photos directly, without converting them to jpeg first. This is not needed if your photos are already

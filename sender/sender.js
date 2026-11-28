@@ -51,6 +51,8 @@ export function Sender(chromecast = new Chromecast(config.castAppId)) {
     }
   })
 
+  chromecast.onError = message => status.textContent = message
+
   chromecast.onMessage = function(ns, message) {
     if (message.startsWith('state:')) {
       const state = JSON.parse(message.substring('state:'.length))
@@ -70,8 +72,8 @@ export function Sender(chromecast = new Chromecast(config.castAppId)) {
   }
 
   function sendCommand(cmd) {
-    chromecast.message(cmd)
     status.textContent = cmd
+    chromecast.message(cmd)
   }
 
   self.sendPhotoDir = function() {
