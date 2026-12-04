@@ -36,9 +36,9 @@ export function Sender(chromecast = new Chromecast(config.castAppId)) {
     else {
       clearTimeout(debounce)
       debounce = setTimeout(() => {
-        const plusPos = path.value.lastIndexOf('+') + 1
-        const prefix = path.value.substring(0, plusPos)
-        const dir = path.value.substring(plusPos)
+        const separatorPos = Math.max(path.value.lastIndexOf('+'), path.value.lastIndexOf('-')) + 1
+        const prefix = path.value.substring(0, separatorPos)
+        const dir = path.value.substring(separatorPos)
         if (!dir) {
           if (suggestedValues !== years) suggest(years)
         } else {

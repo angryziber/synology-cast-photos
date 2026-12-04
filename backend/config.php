@@ -49,6 +49,27 @@ function ensure_safe($path) {
     return $canonical;
 }
 
+# Parses a dir query like "prefix1+prefix2-exclude" into include prefixes and excluded substrings,
+# e.g. "2024+2025+2026-Turkey" means folders starting with 2024 or 2025 or 2026, but not containing Turkey.
+function parse_dirs($dir) {
+    $includes = [];
+    $excludes = [];
+    foreach (explode('+', $dir) as $part) {
+        $segments = explode('-', $part);
+        $include = array_shift($segments);
+        if ($include !== '') $includes[] = $include;
+        foreach ($segments as $exclude)
+            if ($exclude !== '') $excludes[] = $exclude;
+    }
+    return [$includes, $excludes];
+}
+
+function is_excluded($path, $excludes) {
+    foreach ($excludes as $exclude)
+        if (strpos($path, $exclude) !== false) return true;
+    return false;
+}
+
 function check_access() {
     global $access_token;
     if ($access_token && $access_token != ($_GET['accessToken'] ?? ''))

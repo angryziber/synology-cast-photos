@@ -47,6 +47,9 @@ The binary location is configurable with `$ffmpeg` in [backend/config.php](backe
 - Open **https://your-nas.synology.me/sender/** in your browser, start casting!
 - Or open **https://your-nas.synology.me/receiver/** to watch photos in the browser (Use Esc key to specify the directory to watch)
 
+In the path field you can combine multiple folders with `+` and exclude folders containing a substring with `-`,
+e.g. `2024+2025+2026-Turkey` shows photos from 2024, 2025 and 2026, but not from folders containing `Turkey`.
+
 Note: casting does not work when the sender is opened over plain **http://** - Chrome and other Chromium-based browsers
 (including Brave) do not expose the Cast API to insecure origins, and the sender will say that HTTPS is required.
 For testing without a certificate, mark the origin as secure via `chrome://flags/#unsafely-treat-insecure-origin-as-secure`
